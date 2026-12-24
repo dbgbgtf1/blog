@@ -11,7 +11,7 @@ tag: [ windows, edr, peb, seh, inline-hook ]
 
 # Microsoft-Windows-Threat-Intelligence
 
-这是windows一个etw provider。可以从内核捕获ALLOC_VM, PROTECT_VM, MAPVIEW, QUEUEAPC, SETTHREADCONTEXT, WRITE_VM, SUSPEND/RESUME THREAD, DRIVER_DEVICE(驱动加载/卸载，设备访问), PROCESS_IMPERSONATION(进程模拟令牌提升), PROCESS_SYSCALL_USAGE(信息类api调用，如NtQuerySystemInformation，https://windows-internals.com/an-end-to-kaslr-bypasses/)等事件。
+这是windows一个etw provider。可以从内核捕获ALLOC_VM, PROTECT_VM, MAPVIEW, QUEUEAPC, SETTHREADCONTEXT, WRITE_VM, SUSPEND/RESUME THREAD, DRIVER_DEVICE(驱动加载/卸载，设备访问), PROCESS_IMPERSONATION(进程模拟令牌提升), PROCESS_SYSCALL_USAGE(信息类api调用，如NtQuerySystemInformation，https://windows-internals.com/an-end-to-kaslr-bypasses/ )等事件。
 
 etw现在逐渐收紧到内核，并且windows内核利用也逐渐收的比较死，算是一个比较可靠的事件来源点，而且还可以配置开启栈采集，用来配合判断调用者所在的段，如果是私有shellcode段就比较可疑。
 但etw作为一个轻量化异步不可hook的事件提供器，对于edr下的一些场景来说，信息可能不够，不够灵活，也不能同步的从策略引擎执行阻断。
